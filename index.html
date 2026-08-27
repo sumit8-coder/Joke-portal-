@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joke Portal</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:linear-gradient(135deg,#667eea,#764ba2);min-height:100vh}
+.container{width:90%;max-width:400px;margin:70px auto;background:#fff;padding:30px;border-radius:20px;box-shadow:0 10px 30px #0004}
+h1{text-align:center;color:#333}
+input{width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:8px}
+button{width:100%;padding:13px;margin-top:10px;border:0;border-radius:8px;background:#667eea;color:#fff;font-size:16px;cursor:pointer}
+button:hover{background:#5568d9}
+#otpBox,#dashboard{display:none}
+.otp{text-align:center;color:#667eea;font-weight:bold}
+.joke{background:#f3f4ff;padding:20px;margin:15px 0;border-radius:12px;font-size:17px}
+.logout{background:#e74c3c}
+</style>
+</head>
+<body>
+
+<div class="container" id="loginBox">
+<h1>🔐 Login</h1>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button onclick="sendOTP()">Login</button>
+<p id="message"></p>
+</div>
+
+<div class="container" id="otpBox">
+<h1>📱 OTP Verification</h1>
+<p>Demo OTP:</p>
+<h2 class="otp" id="demoOTP"></h2>
+<input type="number" id="otpInput" placeholder="Enter OTP">
+<button onclick="verifyOTP()">Verify OTP</button>
+<p id="otpMessage"></p>
+</div>
+
+<div class="container" id="dashboard">
+<h1>😂 Joke Dashboard</h1>
+<div class="joke">😄 Teacher: Homework kahan hai?<br>Student: Sir, homework bhi online tha... network nahi mila!</div>
+<div class="joke">😂 Computer ko thand kyu lagti hai?<br>Kyuki uske paas Windows hoti hai!</div>
+<div class="joke">🤣 Mobile ki shaadi kis se hui?<br>Charger se... dono ek dusre ke bina nahi reh sakte!</div>
+<button onclick="newJoke()">🎲 New Joke</button>
+<div class="joke" id="newJoke"></div>
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<script>
+let generatedOTP;
+function sendOTP(){
+ let username=document.getElementById("username").value;
+ let password=document.getElementById("password").value;
+ if(!username||!password){
+  document.getElementById("message").innerText="Username aur password enter karo.";
+  return;
+ }
+ generatedOTP=Math.floor(100000+Math.random()*900000);
+ document.getElementById("loginBox").style.display="none";
+ document.getElementById("otpBox").style.display="block";
+ document.getElementById("demoOTP").innerText=generatedOTP;
+}
+function verifyOTP(){
+ let enteredOTP=document.getElementById("otpInput").value;
+ if(enteredOTP==generatedOTP){
+  document.getElementById("otpBox").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+ }else{
+  document.getElementById("otpMessage").innerText="❌ OTP galat hai.";
+ }
+}
+let jokes=[
+"😂 Programmer ki favourite jagah? Java!",
+"🤣 Bug bola: Mujhe fix mat karo, main feature hoon!",
+"😄 WiFi ka password kya hai? Pehle chai pilao!",
+"😂 Computer doctor ke paas gaya... bola mujhe virus hai!",
+"🤣 Programmer ne shaadi ki... ab life me bhi bugs aa gaye!"
+];
+function newJoke(){
+ let random=Math.floor(Math.random()*jokes.length);
+ document.getElementById("newJoke").innerText=jokes[random];
+}
+function logout(){
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("loginBox").style.display="block";
+ document.getElementById("username").value="";
+ document.getElementById("password").value="";
+ document.getElementById("otpInput").value="";
+ document.getElementById("otpMessage").innerText="";
+}
+</script>
+</body>
+</html>
